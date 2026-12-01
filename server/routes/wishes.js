@@ -9,6 +9,7 @@ import { config } from '../config.js';
 import { query, transaction } from '../db/pool.js';
 import { audit } from '../lib/audit.js';
 import { HttpError, badRequest, conflict, mapDbError, notFound } from '../lib/errors.js';
+import { containsProfanity } from '../lib/profanity.js';
 import { clientIp } from '../lib/request.js';
 import { parse, parseId, readJson, text, uuid } from '../lib/validation.js';
 
@@ -80,6 +81,9 @@ publicWishes.post('/', async (c) => {
   }
   if (LINK.test(name) || LINK.test(note)) {
     throw badRequest('Bitte keine Links oder E-Mail-Adressen.', { fields: { name: 'Keine Links' } });
+  }
+  if (containsProfanity(name) || containsProfanity(note)) {
+    throw badRequest('Bitte nur echte Produktwünsche, ohne Beleidigungen oder anstößige Wörter.', { fields: { name: 'Nicht erlaubt' } });
   }
   const normalized = normalizeWish(name);
   if (normalized.length < 2) throw badRequest('Bitte gib einen Produktnamen ein.', { fields: { name: 'Produktname fehlt' } });

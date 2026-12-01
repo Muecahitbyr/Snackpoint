@@ -1019,6 +1019,8 @@ describe('product wishes', () => {
   it('rejects links, empty names, bots and floods', async () => {
     assert.equal((await wish({ name: 'Billig bei www.spam.de' })).status, 400);
     assert.equal((await wish({ name: '!!' })).status, 400);
+    assert.equal((await wish({ name: 'D1ld0' })).status, 400, 'profanity in the name');
+    assert.equal((await wish({ name: 'Nutella', note: 'du arsch' })).status, 400, 'profanity in the note');
     const bot = await wish({ name: 'Bot-Produkt', website: 'http://x' });
     assert.equal(bot.status, 200);
     assert.equal((await admin.send('/api/admin/wishes')).data.items.some((w) => w.name === 'Bot-Produkt'), false, 'honeypot not saved');
