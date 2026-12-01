@@ -115,6 +115,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .picker-list { max-height: 55vh; overflow-y: auto; padding: 2px; }
 .picker-row { width: 100%; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 .picker-row:hover { border-color: #c9c9cf; }
+.wish-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 0.8rem; font-weight: 600; color: var(--a-accent-dark); text-decoration: none; overflow-wrap: anywhere; }
+.wish-link:hover { text-decoration: underline; }
 .wish-row .row-actions select.filter { min-height: 34px; font-size: 0.85rem; }
 .thumb-date { flex-direction: column; line-height: 1; gap: 2px; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--a-dim); background: #fff; border: 1px solid var(--a-border); }
 .thumb-date strong { font-size: 1.05rem; color: var(--a-accent); letter-spacing: 0; }

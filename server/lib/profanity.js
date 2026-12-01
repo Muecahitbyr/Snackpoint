@@ -8,7 +8,7 @@
 //   WORD_START  – a word that starts with it ("ficken", "neger…").
 //   WORD        – only the whole word, optionally with a German/English ending
 //                 ("arsch", but not "Barsch"; "anal", but not "Analog").
-// Not listed on purpose: "dick" (German: Dickmann's), "crack" (Cracker).
+// Not listed on purpose: "dick" (German: Dickmann's), "crack" (Cracker), "pic" (in links).
 // Add new words in lower case, umlauts as ae/oe/ue/ss.
 
 const ANYWHERE = [
@@ -24,13 +24,15 @@ const ANYWHERE = [
   'nigger', 'nigga', 'kanake', 'hitler', 'siegheil', 'heilhitler',
   // English
   'bitch', 'whore', 'faggot', 'cunt',
+  // adult websites (for links)
+  'pornhub', 'xhamster', 'xvideos', 'xnxx', 'onlyfans', 'youporn', 'redtube',
 ];
 
 const WORD_START = ['fick', 'neger', 'scheis', 'wichs', 'wix', 'spast', 'schwanzlutsch', 'nazi', 'mongo'];
 
 const WORD = [
   'sex', 'sexy', 'anal', 'arsch', 'hure', 'huren', 'muschi', 'moese', 'schwanz', 'kacke', 'pisse', 'idiot', 'behindert',
-  'penner', 'opfer', 'amk', 'sik', 'ibne', 'gavat', 'yarak', 'pic', 'shit', 'cock', 'tits', 'slut', 'cum', 'porn',
+  'penner', 'opfer', 'amk', 'sik', 'ibne', 'gavat', 'yarak', 'shit', 'cock', 'tits', 'slut', 'cum', 'porn',
   'nackt', 'nude', 'nudes', 'kokain', 'koks', 'heroin', 'meth', 'kiffen',
 ];
 

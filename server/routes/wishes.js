@@ -29,6 +29,38 @@ export function normalizeWish(name) {
 const cleanName = (name) => name.replace(/\s+/g, ' ').trim();
 const LINK = /(https?:\/\/|www\.|[a-z0-9-]+\.(de|com|net|org|io|shop|info|eu)\b|@[a-z0-9-]+\.)/i;
 
+// Host and path only: query strings (?ref=sr_1_3&crid=…) are random codes that could look like words.
+const linkWords = (link) => {
+  const url = new URL(link);
+  let path = url.pathname;
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    // malformed %-escape: check the raw path
+  }
+  return `${url.hostname} ${path}`;
+};
+
+/**
+ * Optional product link ("rewe.de/…" or "https://…"): only http(s), a real
+ * host name, no user:password@. Returns the cleaned URL or '' for none.
+ */
+export function cleanLink(value) {
+  const raw = (value ?? '').trim();
+  if (!raw) return '';
+  const invalid = () => badRequest('Bitte gib einen gültigen Link ein, z. B. https://www.rewe.de/…', { fields: { link: 'Ungültiger Link' } });
+  let url;
+  try {
+    url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : `https://${raw}`);
+  } catch {
+    throw invalid();
+  }
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || !/\.[a-z]{2,}$/i.test(url.hostname)) throw invalid();
+  const link = url.href;
+  if (link.length > 500) throw badRequest('Der Link ist zu lang.', { fields: { link: 'Höchstens 500 Zeichen' } });
+  return link;
+}
+
 /** Pseudonymous visitor key: HMAC of the IP, keyed with a server secret. */
 function visitorKey(c) {
   const secret = config.proxySecret || 'snackpoint-local-dev';
@@ -65,6 +97,7 @@ publicWishes.get('/', async (c) => {
 const submitSchema = z.object({
   name: z.string().max(200),
   note: text(300).optional(),
+  link: z.string().max(1000).optional(),
   // Honeypot: a field people never see. Bots fill it in.
   website: z.string().max(500).optional(),
 });
@@ -82,7 +115,8 @@ publicWishes.post('/', async (c) => {
   if (LINK.test(name) || LINK.test(note)) {
     throw badRequest('Bitte keine Links oder E-Mail-Adressen.', { fields: { name: 'Keine Links' } });
   }
-  if (containsProfanity(name) || containsProfanity(note)) {
+  const link = cleanLink(data.link);
+  if (containsProfanity(name) || containsProfanity(note) || (link && containsProfanity(linkWords(link)))) {
     throw badRequest('Bitte nur echte Produktwünsche, ohne Beleidigungen oder anstößige Wörter.', { fields: { name: 'Nicht erlaubt' } });
   }
   const normalized = normalizeWish(name);
@@ -102,10 +136,11 @@ publicWishes.post('/', async (c) => {
       throw tooMany('Du hast gerade schon einige Wünsche geschickt. Versuch es später noch einmal.');
     }
     const { rows } = await db.query(
-      `INSERT INTO product_wishes (name, normalized_name, note) VALUES ($1, $2, $3)
-       ON CONFLICT (normalized_name) DO UPDATE SET mentions = product_wishes.mentions + 1
+      `INSERT INTO product_wishes (name, normalized_name, note, link) VALUES ($1, $2, $3, $4)
+       ON CONFLICT (normalized_name) DO UPDATE SET mentions = product_wishes.mentions + 1,
+         link = CASE WHEN product_wishes.link = '' THEN EXCLUDED.link ELSE product_wishes.link END
        RETURNING id, status, (xmax = 0) AS created`,
-      [name, normalized, note]
+      [name, normalized, note, link]
     );
     await db.query('INSERT INTO wish_submissions (voter_hash) VALUES ($1)', [voter]);
     await db.query(`DELETE FROM wish_submissions WHERE created_at < now() - interval '1 day'`);
@@ -163,6 +198,7 @@ const wishJson = (row) => ({
   id: row.id,
   name: row.name,
   note: row.note,
+  link: row.link,
   status: row.status,
   mentions: row.mentions,
   votes: row.votes,
@@ -183,6 +219,7 @@ adminWishes.get('/', async (c) => {
 const updateSchema = z.object({
   name: text(80).min(2).optional(),
   note: text(300).optional(),
+  link: z.string().max(1000).optional(),
   status: z.enum(['new', 'approved', 'planned', 'available', 'rejected']).optional(),
 });
 
@@ -190,13 +227,14 @@ adminWishes.patch('/:id', async (c) => {
   const id = parseId(c.req.param('id'));
   const data = parse(updateSchema, await readJson(c));
   const name = data.name ? cleanName(data.name) : null;
+  const link = data.link === undefined ? null : cleanLink(data.link);
   let row;
   try {
     ({ rows: [row] } = await query(
       `UPDATE product_wishes SET name = coalesce($2, name), normalized_name = coalesce($3, normalized_name),
-         note = coalesce($4, note), status = coalesce($5, status)
+         note = coalesce($4, note), status = coalesce($5, status), link = coalesce($6, link)
        WHERE id = $1 RETURNING *`,
-      [id, name, name ? normalizeWish(name) : null, data.note ?? null, data.status ?? null]
+      [id, name, name ? normalizeWish(name) : null, data.note ?? null, data.status ?? null, link]
     ));
   } catch (error) {
     if (error.code === '23505') throw conflict('Einen Wunsch mit diesem Namen gibt es schon. Nutze „Zusammenführen“.');
@@ -215,7 +253,7 @@ adminWishes.post('/:id/merge', async (c) => {
   const { targetId } = parse(z.object({ targetId: uuid }), await readJson(c));
   if (id === targetId) throw badRequest('Ein Wunsch kann nicht mit sich selbst zusammengeführt werden.');
   const names = await transaction(async (db) => {
-    const { rows } = await db.query('SELECT id, name, mentions FROM product_wishes WHERE id = ANY($1) FOR UPDATE', [[id, targetId]]);
+    const { rows } = await db.query('SELECT id, name, mentions, link FROM product_wishes WHERE id = ANY($1) FOR UPDATE', [[id, targetId]]);
     const source = rows.find((row) => row.id === id);
     const target = rows.find((row) => row.id === targetId);
     if (!source || !target) throw notFound();
@@ -224,7 +262,10 @@ adminWishes.post('/:id/merge', async (c) => {
        SELECT $2, voter_hash, created_at FROM wish_votes WHERE wish_id = $1 ON CONFLICT DO NOTHING`,
       [id, targetId]
     );
-    await db.query('UPDATE product_wishes SET mentions = mentions + $2 WHERE id = $1', [targetId, source.mentions]);
+    await db.query(
+      `UPDATE product_wishes SET mentions = mentions + $2, link = CASE WHEN link = '' THEN $3 ELSE link END WHERE id = $1`,
+      [targetId, source.mentions, source.link]
+    );
     await db.query('DELETE FROM product_wishes WHERE id = $1', [id]);
     return { source: source.name, target: target.name };
   });

@@ -35,6 +35,7 @@ export default function Wishes() {
   const [showAll, setShowAll] = useState(false);
   const [name, setName] = useState('');
   const [note, setNote] = useState('');
+  const [link, setLink] = useState('');
   const [noteOpen, setNoteOpen] = useState(false);
   const [trap, setTrap] = useState('');
   const [status, setStatus] = useState({ type: 'idle', message: '' });
@@ -67,10 +68,11 @@ export default function Wishes() {
     }
     setStatus({ type: 'busy', message: '' });
     try {
-      const data = await send('', 'POST', { name, note: noteOpen ? note : '', website: trap });
+      const data = await send('', 'POST', { name, note: noteOpen ? note : '', link: noteOpen ? link : '', website: trap });
       setStatus({ type: 'success', message: data.message });
       setName('');
       setNote('');
+      setLink('');
       setNoteOpen(false);
       load();
     } catch (error) {
@@ -127,9 +129,23 @@ export default function Wishes() {
                   maxLength={300}
                   rows={2}
                 />
+                <label className="sr-only" htmlFor="wish-link">Link zum Produkt</label>
+                <input
+                  id="wish-link"
+                  className="wish-link"
+                  type="url"
+                  inputMode="url"
+                  value={link}
+                  onChange={(e) => setLink(e.target.value)}
+                  placeholder="Link zum Produkt, z. B. aus einem Onlineshop (optional)"
+                  maxLength={500}
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                />
               </>
             ) : (
-              <button type="button" className="wish-note-toggle" onClick={() => setNoteOpen(true)}>+ Hinweis hinzufügen</button>
+              <button type="button" className="wish-note-toggle" onClick={() => setNoteOpen(true)}>+ Hinweis oder Link hinzufügen</button>
             )}
             {/* Honeypot for bots: hidden from people and screen readers. */}
             <input className="wish-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} name="website" />

@@ -38,17 +38,20 @@
 }
 .wish-input-row .btn { padding: 12px 24px; border: none; cursor: pointer; font-family: inherit; }
 .wish-input-row .btn:disabled { opacity: 0.7; cursor: wait; }
-.wish-form textarea {
+.wish-form textarea,
+.wish-form .wish-link {
   width: 100%;
   border: 1px solid var(--card-border);
   border-radius: 18px;
   padding: 12px 16px;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem; /* 16px: iOS doesn't zoom in on focus */
   resize: vertical;
   background: #fff;
 }
-.wish-form textarea:focus { outline: 2px solid var(--accent-3); outline-offset: 1px; border-color: var(--accent-3); }
+.wish-form .wish-link { resize: none; }
+.wish-form textarea:focus,
+.wish-form .wish-link:focus { outline: 2px solid var(--accent-3); outline-offset: 1px; border-color: var(--accent-3); }
 .wish-note-toggle {
   align-self: flex-start;
   border: none;

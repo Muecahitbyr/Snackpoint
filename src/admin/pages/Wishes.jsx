@@ -14,6 +14,15 @@ export const WISH_STATUS = {
   rejected: { label: 'Abgelehnt', tone: 'neutral', hint: 'Nicht sichtbar' },
 };
 
+/** "https://www.rewe.de/p/…" → "rewe.de" for the link label. */
+function linkHost(link) {
+  try {
+    return new URL(link).hostname.replace(/^www\./, '');
+  } catch {
+    return 'Link';
+  }
+}
+
 const TABS = [
   { id: 'new', statuses: ['new'], label: 'Neu' },
   { id: 'open', statuses: ['approved', 'planned'], label: 'Auf der Webseite' },
@@ -24,7 +33,7 @@ const TABS = [
 
 function EditModal({ wish, onClose, onSaved }) {
   const toast = useToast();
-  const [form, setForm] = useState({ name: wish.name, note: wish.note });
+  const [form, setForm] = useState({ name: wish.name, note: wish.note, link: wish.link ?? '' });
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
 
@@ -49,6 +58,7 @@ function EditModal({ wish, onClose, onSaved }) {
         <p className="modal-intro">Z. B. Tippfehler korrigieren, bevor du den Wunsch freigibst. So erscheint der Name auf der Webseite.</p>
         <TextField label="Produkt" required value={form.name} onChange={(name) => setForm((f) => ({ ...f, name }))} error={errors.name} maxLength={80} />
         <TextField label="Hinweis des Kunden" multiline rows={2} value={form.note} onChange={(note) => setForm((f) => ({ ...f, note }))} error={errors.note} maxLength={300} hint="Nur hier im Adminpanel sichtbar." />
+        <TextField label="Link zum Produkt" inputMode="url" placeholder="https://…" value={form.link} onChange={(link) => setForm((f) => ({ ...f, link }))} error={errors.link} maxLength={500} hint="Optional. Nur hier im Adminpanel sichtbar." />
         <div className="modal-actions">
           <Button variant="ghost" onClick={onClose}>Abbrechen</Button>
           <Button type="submit" busy={busy}>Speichern</Button>
@@ -161,6 +171,11 @@ export default function Wishes() {
                 <span>
                   <strong>{wish.name}</strong>
                   {wish.note && <small>„{wish.note}“</small>}
+                  {wish.link && (
+                    <a className="wish-link" href={wish.link} target="_blank" rel="noopener noreferrer nofollow" title={wish.link}>
+                      <Icon name="external" size={13} /> {linkHost(wish.link)}
+                    </a>
+                  )}
                   <span className="badges">
                     <Badge tone={WISH_STATUS[wish.status].tone}>{WISH_STATUS[wish.status].label}</Badge>
                     {wish.mentions > 1 && <Badge>{wish.mentions}× gewünscht</Badge>}

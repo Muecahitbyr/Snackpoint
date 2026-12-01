@@ -990,15 +990,18 @@ describe('product wishes', () => {
   });
 
   it('accepts a wish but only shows it after approval', async () => {
-    const result = await wish({ name: '  Takis   Blue Heat ', note: 'Die blauen bitte' });
+    const result = await wish({ name: '  Takis   Blue Heat ', note: 'Die blauen bitte', link: 'www.rewe.de/p/takis-blue-heat?ref=x' });
     assert.equal(result.status, 201);
     assert.equal((await list()).items.length, 0, 'not public before approval');
     const admin_ = (await admin.send('/api/admin/wishes')).data.items;
     assert.equal(admin_[0].name, 'Takis Blue Heat');
     assert.equal(admin_[0].status, 'new');
+    assert.equal(admin_[0].link, 'https://www.rewe.de/p/takis-blue-heat?ref=x', 'link gets https:// and stays admin-only');
     wishId = admin_[0].id;
     await admin.send(`/api/admin/wishes/${wishId}`, { method: 'PATCH', body: { status: 'approved' } });
-    assert.deepEqual((await list()).items.map((w) => w.name), ['Takis Blue Heat']);
+    const [publicWish] = (await list()).items;
+    assert.equal(publicWish.name, 'Takis Blue Heat');
+    assert.equal('link' in publicWish, false, 'link never public');
   });
 
   it('folds duplicates into one wish and counts them as votes', async () => {
@@ -1021,6 +1024,10 @@ describe('product wishes', () => {
     assert.equal((await wish({ name: '!!' })).status, 400);
     assert.equal((await wish({ name: 'D1ld0' })).status, 400, 'profanity in the name');
     assert.equal((await wish({ name: 'Nutella', note: 'du arsch' })).status, 400, 'profanity in the note');
+    assert.equal((await wish({ name: 'Nutella', link: 'javascript:alert(1)' })).status, 400, 'only http(s) links');
+    assert.equal((await wish({ name: 'Nutella', link: 'https://user:pw@example.com/' })).status, 400, 'no credentials in links');
+    assert.equal((await wish({ name: 'Nutella', link: 'kein link' })).status, 400, 'not a link');
+    assert.equal((await wish({ name: 'Nutella', link: 'https://www.pornhub.com/x' })).status, 400, 'adult sites');
     const bot = await wish({ name: 'Bot-Produkt', website: 'http://x' });
     assert.equal(bot.status, 200);
     assert.equal((await admin.send('/api/admin/wishes')).data.items.some((w) => w.name === 'Bot-Produkt'), false, 'honeypot not saved');
