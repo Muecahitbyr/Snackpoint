@@ -100,9 +100,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .status .icon { margin-right: 4px; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 6px; box-shadow: 0 0 0 3px rgba(21,128,61,0.15); }
 .thumb .icon { color: #8e8e94; }
-.wish-score { flex-direction: column; line-height: 1; gap: 3px; width: 64px; height: 50px; background: #fff5f4; }
-.wish-score strong { font-size: 1.15rem; color: var(--a-accent-dark); }
-.wish-score small { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--a-dim); }
+/* .thumb.wish-score: beats the generic .thumb rule further down (44px, grey). */
+.thumb.wish-score { flex-direction: column; line-height: 1; gap: 2px; width: 50px; height: 44px; background: #fff5f4; }
+.wish-score strong { font-size: 1rem; color: var(--a-accent-dark); }
+.row-title .wish-score small { font-size: 0.6rem; font-weight: 600; color: var(--a-dim); }
 .slot-number { width: 28px; height: 28px; border-radius: 50%; background: #fff0e0; color: var(--a-accent-dark); font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .homepage-slot.is-empty { background: transparent; border-style: dashed; box-shadow: none; }
 .homepage-slot.is-empty .slot-number { background: #efeff2; color: var(--a-dim); }

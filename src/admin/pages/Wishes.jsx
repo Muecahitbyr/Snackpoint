@@ -156,7 +156,7 @@ export default function Wishes() {
               <div className="row-title">
                 <span className="thumb wish-score" title="Stimmen">
                   <strong>{wish.votes}</strong>
-                  <small>Stimmen</small>
+                  <small>{wish.votes === 1 ? 'Stimme' : 'Stimmen'}</small>
                 </span>
                 <span>
                   <strong>{wish.name}</strong>
