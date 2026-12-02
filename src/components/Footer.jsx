@@ -9,7 +9,10 @@ const SOCIAL_LABELS = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'T
 export default function Footer() {
   const { reset } = useCookieConsent();
   const content = useContent();
-  const social = Object.entries(useSite().settings.social).filter(([key, url]) => url && SOCIAL_LABELS[key]);
+  const { settings } = useSite();
+  const social = Object.entries(settings.social).filter(([key, url]) => url && SOCIAL_LABELS[key]);
+  // Direct "write a review" link, on every page (the review section is only on the home page).
+  const reviewUrl = settings.rating?.reviewUrl;
 
   return (
     <footer className="footer" data-character-target="footer">
@@ -19,14 +22,20 @@ export default function Footer() {
           <span>{content['brand.fullName']}</span>
         </div>
         <p>{ADDRESS}</p>
-        {social.length > 0 && (
-          <nav className="footer-legal footer-social" aria-label="Social Media">
+        {(social.length > 0 || reviewUrl) && (
+          <nav className="footer-legal footer-social" aria-label="Social Media und Bewertungen">
             {social.map(([key, url], i) => (
               <span key={key} className="footer-social-item">
                 {i > 0 && <span className="footer-legal-dot">·</span>}
                 <a href={url} target="_blank" rel="noopener noreferrer">{SOCIAL_LABELS[key]}</a>
               </span>
             ))}
+            {reviewUrl && (
+              <span className="footer-social-item">
+                {social.length > 0 && <span className="footer-legal-dot">·</span>}
+                <a href={reviewUrl} target="_blank" rel="noopener noreferrer">★ Bewertung schreiben</a>
+              </span>
+            )}
           </nav>
         )}
         <nav className="footer-legal">

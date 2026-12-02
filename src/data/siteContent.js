@@ -19,7 +19,7 @@ export const CONTENT = {
   // Über uns
   'about.eyebrow': 'Über uns',
   'about.title': 'Dein Kiosk in Kaufbeuren.',
-  'about.text': 'SnackPoint ist ein Kiosk in Kaufbeuren, in der Neugablonzer Straße 25. Bei uns holst du dir Snacks, Süßes, Getränke oder einen Kaffee to go. Hermes-Pakete und Retouren gibst du hier ab, deine Sendungen holst du bei uns ab. Lotto, Rubbellose und Lose gibt es auch, Gewinne zahlen wir dir direkt aus. Wir haben jeden Tag geöffnet, auch sonntags. Schau einfach vorbei.',
+  'about.text': 'SnackPoint ist ein Kiosk in Kaufbeuren, in der Neugablonzer Straße 25. Bei uns holst du dir Snacks, Süßes, Getränke oder einen Kaffee to go. Hermes-Pakete und Retouren gibst du hier ab, deine Sendungen holst du bei uns ab. Lotto, Rubbellose und Lose gibt es auch, Gewinne bis zur Auszahlungsgrenze zahlen wir dir direkt aus. Wir haben jeden Tag geöffnet, auch sonntags. Schau einfach vorbei.',
   'about.image': '/logo.jpg',
   // Leistungen
   'services.eyebrow': 'Leistungen',
@@ -148,7 +148,7 @@ export const SERVICES = [
     logo: '/logos/lotto.png',
     gradient: 'deep',
     title: 'Lotto',
-    text: 'Offizielle Lotto-Annahmestelle: Lotto spielen, Rubbellose und Lose kaufen. Gewinne prüfen wir und zahlen sie dir direkt aus.',
+    text: 'Offizielle Lotto-Annahmestelle: Lotto spielen, Rubbellose und Lose kaufen. Gewinne prüfen wir und zahlen sie dir bis zur Auszahlungsgrenze direkt aus.',
     note: 'Spielteilnahme ab 18 Jahren. Glücksspiel kann süchtig machen. Hilfe: BZgA 0800 1 37 27 00 (kostenlos).',
   },
 ];
