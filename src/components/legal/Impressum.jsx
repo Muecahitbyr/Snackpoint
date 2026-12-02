@@ -97,6 +97,11 @@ export default function Impressum() {
           Veranschaulichung und zeigen nicht das konkrete Produkt; Aussehen, Belag und Portionsgröße der
           angebotenen Ware können abweichen.
         </p>
+
+        <p>
+          Umsetzung der Webseite:{' '}
+          <a href="https://www.bayar-solutions.de/webseiten-kaufbeuren">Bayar Solutions</a>, Kaufbeuren
+        </p>
       </main>
       <Footer />
       <CookieConsent />

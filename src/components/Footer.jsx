@@ -43,7 +43,7 @@ export default function Footer() {
           </button>
         </nav>
         <p className="footer-copy">© {new Date().getFullYear()} {content['brand.fullName']}</p>
-        <p className="footer-copy footer-credit">
+        <p className="footer-credit">
           Webdesign: <a href="https://www.bayar-solutions.de/webseiten-kaufbeuren">Bayar Solutions</a>
         </p>
       </Reveal>

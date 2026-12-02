@@ -51,6 +51,7 @@
 
 .footer-social-item { display: inline-flex; align-items: center; gap: 8px; }
 
-.footer-credit { margin-top: 4px; }
-.footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* Same size and colour as the links in .footer-legal, so it stays unobtrusive. */
+.footer .footer-credit { margin-top: 4px; font-size: 0.82rem; color: var(--text-dim); }
+.footer-credit a { color: inherit; transition: color 0.2s; }
 .footer-credit a:hover { color: var(--accent-3); }
