@@ -12,6 +12,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
 import { requireAdmin, requireDeveloper } from './auth/session.js';
 import { config } from './config.js';
+import { query } from './db/pool.js';
 import { HttpError } from './lib/errors.js';
 import { auth } from './routes/auth.js';
 import { mediaApi, publicApi } from './routes/public.js';
@@ -19,6 +20,14 @@ import { banners, categories, events, groups, products, promotions } from './rou
 import { auditLog, backup, dashboard, hours, mediaAdmin, meta } from './routes/adminSite.js';
 import { users } from './routes/users.js';
 import { adminWishes, publicWishes } from './routes/wishes.js';
+
+// /api/health/ready gives up on the database after this long and answers 503,
+// so an uptime monitor gets a clear "down" instead of hanging on a stuck pool.
+const READY_TIMEOUT_MS = 3_000;
+
+// Open without the Worker's secret: Railway's health check and external
+// uptime monitoring call these directly.
+const OPEN_PATHS = new Set(['/api/health', '/api/health/ready']);
 
 // Connection-level failures (network codes and Postgres "unavailable" classes).
 const DB_UNAVAILABLE = new Set([
@@ -39,7 +48,7 @@ export function createApp() {
       c.set('siteHost', c.req.header('x-original-host') ?? null);
       return next();
     }
-    if (c.req.path === '/api/health') return next();
+    if (OPEN_PATHS.has(c.req.path)) return next();
     return c.json({ error: 'Nicht gefunden.' }, 404);
   });
   app.use('*', secureHeaders({ crossOriginResourcePolicy: 'same-origin', xFrameOptions: 'DENY' }));
@@ -53,7 +62,29 @@ export function createApp() {
     return bodyLimit({ maxSize: 512 * 1024, onError: () => { throw new HttpError(413, 'Anfrage zu groß.'); } })(c, next);
   });
 
+  // Liveness: the process answers. Stays free of the database, so Railway's
+  // deploy health check never blocks on a database outage.
   app.get('/health', (c) => c.json({ ok: true }));
+  // Readiness for uptime monitoring: a real round trip to Postgres. No error
+  // details leave the server; the cause is logged.
+  app.get('/health/ready', async (c) => {
+    c.header('Cache-Control', 'no-store');
+    let timer;
+    try {
+      await Promise.race([
+        query('SELECT 1'),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('database ready check timed out')), READY_TIMEOUT_MS);
+        }),
+      ]);
+      return c.json({ ok: true, db: true });
+    } catch (error) {
+      console.error('[api] health/ready:', error?.message ?? error);
+      return c.json({ ok: false, db: false }, 503);
+    } finally {
+      clearTimeout(timer);
+    }
+  });
   app.route('/public/wishes', publicWishes);
   app.route('/public', publicApi);
   app.route('/media', mediaApi);

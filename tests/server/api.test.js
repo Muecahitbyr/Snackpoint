@@ -194,7 +194,30 @@ describe('authentication & access control', () => {
     assert.equal((await app.request('/api/public/site', { headers: { 'X-Proxy-Secret': 'wrong-secret-value!' } })).status, 404);
     assert.equal((await app.request('/api/auth/login', { method: 'POST', body: '{}' })).status, 404);
     assert.equal((await app.request('/api/health')).status, 200, 'health check stays open for Railway');
+    assert.equal((await app.request('/api/health/ready')).status, 200, 'readiness check stays open for uptime monitoring');
     assert.equal((await request('/api/public/site')).status, 200);
+  });
+
+  it('health/ready checks the database and reports an outage as 503', async () => {
+    const ready = await app.request('/api/health/ready');
+    assert.equal(ready.status, 200);
+    assert.deepEqual(await ready.json(), { ok: true, db: true });
+    assert.equal(ready.headers.get('cache-control'), 'no-store');
+
+    // Point the pool at a port nobody listens on, then restore it.
+    const realUrl = config.databaseUrl;
+    await closePool();
+    config.databaseUrl = 'postgres://nobody@127.0.0.1:1/snackpoint_test';
+    try {
+      const down = await app.request('/api/health/ready');
+      assert.equal(down.status, 503);
+      assert.deepEqual(await down.json(), { ok: false, db: false }, 'no error details leak');
+      assert.equal((await app.request('/api/health')).status, 200, 'liveness ignores the database');
+    } finally {
+      await closePool();
+      config.databaseUrl = realUrl;
+    }
+    assert.equal((await app.request('/api/health/ready')).status, 200, 'recovers once the database is back');
   });
 
   it('records the visitor IP passed on by the Worker', async () => {
