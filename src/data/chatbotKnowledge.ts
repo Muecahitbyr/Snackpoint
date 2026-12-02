@@ -51,9 +51,9 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: 'lotto',
-    keywords: ['lotto', 'toto', 'tipp', 'tippschein', 'gewinn', 'glueck', 'glück', 'spielen'],
+    keywords: ['lotto', 'toto', 'tipp', 'tippschein', 'gewinn', 'glueck', 'glück', 'spielen', 'rubbellos', 'rubbellose', 'los kaufen', 'lose', 'auszahlen', 'auszahlung'],
     getResponse: () =>
-      'Bei uns kannst du auch Lotto spielen – Tippscheine abgeben und Gewinne prüfen. Spielteilnahme ab 18 Jahren. Glücksspiel kann süchtig machen, Hilfe gibt’s bei der BZgA unter 0800 1 37 27 00 (kostenlos).',
+      'Bei uns kannst du Lotto spielen und Rubbellose oder Lose kaufen. Gewinne prüfen wir und zahlen sie dir direkt aus. Spielteilnahme ab 18 Jahren. Glücksspiel kann süchtig machen, Hilfe gibt’s bei der BZgA unter 0800 1 37 27 00 (kostenlos).',
     cta: { label: 'Leistungen ansehen', href: '#services' },
   },
   {

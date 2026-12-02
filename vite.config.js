@@ -49,6 +49,9 @@ export default defineConfig(({ isSsrBuild }) => ({
   // renderer for scripts/prerender.mjs and worker/index.js. Not a website file,
   // so it lives outside dist/ and without a copy of public/.
   build: isSsrBuild ? { outDir: 'build/ssr', copyPublicDir: false } : {
+    // Fonts always as files: the CSP (font-src 'self') blocks data: URLs, so an
+    // inlined small font subset would silently fall back to a system font.
+    assetsInlineLimit: (filePath) => (/\.(woff2?|ttf|otf)$/i.test(filePath) ? false : undefined),
     rolldownOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),

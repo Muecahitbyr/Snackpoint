@@ -478,6 +478,13 @@ describe('products & categories', () => {
     const image = await request(firstUrl);
     assert.equal(image.status, 200);
     assert.equal(image.headers.get('content-type'), 'image/webp');
+    const mediumUrl = firstUrl.replace('?', '/medium?');
+    for (let i = 0; i < 2; i += 1) {
+      const medium = await request(mediumUrl);
+      assert.equal(medium.status, 200, i ? 'stored medium served' : 'medium made on first request');
+      assert.match(medium.headers.get('content-type'), /^image\//);
+      assert.match(medium.headers.get('cache-control'), /immutable/);
+    }
 
     const replace = new FormData();
     replace.append('file', await pngFile({ r: 0, g: 120, b: 255 }));

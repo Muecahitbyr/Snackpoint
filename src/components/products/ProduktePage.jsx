@@ -18,7 +18,7 @@ function groupFromHash(groupById) {
   return groupById.has(id) ? id : ALL;
 }
 
-function ProductCard({ product, delay, ageRestricted }) {
+function ProductCard({ product, delay, ageRestricted, priority }) {
   const tilt = useTilt(10);
 
   return (
@@ -29,7 +29,7 @@ function ProductCard({ product, delay, ageRestricted }) {
         onMouseMove={tilt.onMouseMove}
         onMouseLeave={tilt.onMouseLeave}
       >
-        <ProductMedia product={product} />
+        <ProductMedia product={product} priority={priority} />
         <AvailabilitySash product={product} />
         {ageRestricted && <div className="age-badge" title="Nur ab 18 Jahren">18+</div>}
         <div className="badge">{product.category}</div>
@@ -167,7 +167,7 @@ export default function ProduktePage() {
         </div>
 
         {sections.length > 0 ? (
-          sections.map(({ group: g, products }) => (
+          sections.map(({ group: g, products }, sectionIndex) => (
             <section key={g.id} className="produkte-section" aria-labelledby={`gruppe-${g.id}`}>
               <div className="produkte-section-head">
                 <h2 id={`gruppe-${g.id}`}>
@@ -178,7 +178,13 @@ export default function ProduktePage() {
               {g.notice && <p className="produkte-notice">{g.notice}</p>}
               <div className="product-grid produkte-grid">
                 {products.map((product, i) => (
-                  <ProductCard key={product.id} product={product} delay={(i % 8) * 0.06} ageRestricted={g.ageRestricted} />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    delay={(i % 8) * 0.06}
+                    ageRestricted={g.ageRestricted}
+                    priority={sectionIndex === 0 && i < 2}
+                  />
                 ))}
               </div>
             </section>

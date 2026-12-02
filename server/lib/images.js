@@ -10,6 +10,7 @@ const ACCEPTED_FORMATS = new Set(['jpeg', 'png', 'webp', 'gif', 'avif']);
 const MAX_PIXELS = 50_000_000;
 const MAX_EDGE = 1600;
 const THUMB_EDGE = 400;
+const MEDIUM_EDGE = 800;
 
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
@@ -27,6 +28,18 @@ async function makeThumb(buffer) {
     .resize({ width: THUMB_EDGE, height: THUMB_EDGE, fit: 'inside', withoutEnlargement: true })
     .webp({ quality: 74 })
     .toBuffer();
+}
+
+/**
+ * Medium WebP (max. 800 px) of a stored image, for the website's product cards.
+ * Keeps animation; falls back to the stored bytes if those are already smaller.
+ */
+export async function makeMedium(buffer) {
+  const output = await sharp(buffer, { animated: true, limitInputPixels: MAX_PIXELS })
+    .resize({ width: MEDIUM_EDGE, height: MEDIUM_EDGE, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 78, effort: 4 })
+    .toBuffer();
+  return output.length < buffer.length ? { bytes: output, mime: 'image/webp' } : null;
 }
 
 /** Upload → optimized WebP + thumbnail, ready for the media table. */

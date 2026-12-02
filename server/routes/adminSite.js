@@ -287,7 +287,7 @@ mediaAdmin.put('/:id/file', uploadLimit, async (c) => {
   const image = await optimizeUpload(buffer);
   await query(
     `UPDATE media SET original_name = $2, mime_type = $3, width = $4, height = $5, size_bytes = $6, checksum = $7,
-       data = $8, thumb = $9, thumb_mime_type = $10 WHERE id = $1`,
+       data = $8, thumb = $9, thumb_mime_type = $10, medium = NULL WHERE id = $1`,
     [
       id, (file.name || 'bild').slice(0, 200), image.mimeType, image.width, image.height, image.data.length,
       image.checksum, image.data, image.thumb, image.thumbMimeType,

@@ -1,6 +1,6 @@
 import { useTilt } from '../hooks/useTilt';
 import { useContent, useSite } from '../site/SiteProvider';
-import { GRADIENTS } from './products/ProductParts';
+import { GRADIENTS, cardImage } from './products/ProductParts';
 import Reveal from './Reveal';
 import SplitWords from './SplitWords';
 import './NewProducts.css';
@@ -15,7 +15,7 @@ function PromotionCard({ promotion, delay }) {
     <Reveal className="product-card-wrap" delay={delay}>
       <div className="product-card tilt-card" ref={tilt.ref} onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}>
         <div className={`product-media ${promotion.gradient} ${promotion.image ? 'has-image' : ''}`.trim()}>
-          {promotion.image ? <img src={promotion.image} alt={promotion.title} loading="lazy" /> : <span>{promotion.emoji || '🔥'}</span>}
+          {promotion.image ? <img src={cardImage(promotion.image)} alt={promotion.title} loading="lazy" decoding="async" /> : <span>{promotion.emoji || '🔥'}</span>}
         </div>
         {promotion.badge && <div className="badge">{promotion.badge}</div>}
         <h3>{promotion.title}</h3>
