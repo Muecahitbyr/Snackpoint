@@ -50,3 +50,7 @@
 .footer-legal-dot { color: var(--card-border); }
 
 .footer-social-item { display: inline-flex; align-items: center; gap: 8px; }
+
+.footer-credit { margin-top: 4px; }
+.footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer-credit a:hover { color: var(--accent-3); }
