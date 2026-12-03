@@ -97,8 +97,8 @@ export const SETTINGS = {
   },
   // Google rating shown in the hero and the location section.
   rating: {
-    value: 5.0,
-    count: 115,
+    value: 4.9,
+    count: 143,
     // Direct "write a review" link from the Google Business Profile
     // ("Rezensionen erhalten", g.page/r/…/review). Until it is set, the
     // review buttons open the Google Maps profile (contact.mapsUrl).
