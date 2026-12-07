@@ -4,6 +4,7 @@
 //   Standalone:  npm run build && npm start → website + API on one port
 //                (local production test or a plain VPS).
 import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
@@ -26,7 +27,7 @@ if (!apiOnly && existsSync('dist')) {
   server.get('/admin', serveStatic({ path: './dist/admin.html' }));
   server.get('/admin/', serveStatic({ path: './dist/admin.html' }));
   // Clean URLs like on Cloudflare (/produkte → produkte.html).
-  for (const page of ['produkte', 'impressum', 'datenschutz']) {
+  for (const page of ['produkte', 'impressum', 'datenschutz', 'nutzungsbedingungen']) {
     server.get(`/${page}`, serveStatic({ path: `./dist/${page}.html` }));
   }
   server.get('/events', (c) => c.redirect('/#events', 301));
@@ -36,7 +37,13 @@ if (!apiOnly && existsSync('dist')) {
   });
   server.use('*', serveStatic({ root: './dist' }));
 }
-server.notFound((c) => c.text('Nicht gefunden', 404));
+server.notFound(async (c) => {
+  // Same 404 page as on Cloudflare (not_found_handling in wrangler.jsonc).
+  if (!apiOnly && !c.req.path.startsWith('/api/') && existsSync('dist/404.html')) {
+    return c.html(await readFile('dist/404.html', 'utf8'), 404);
+  }
+  return c.text('Nicht gefunden', 404);
+});
 
 const port = Number(process.env.PORT || 3000);
 serve({ fetch: server.fetch, port }, () => {

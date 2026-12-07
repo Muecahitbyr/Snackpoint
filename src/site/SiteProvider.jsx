@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { CONTENT, REVIEWS, SERVICES, SETTINGS } from '../data/siteContent';
 import { applySiteData } from '../data/siteStore';
 import './SiteProvider.css';
+import { logoProps } from '../data/logo';
 
 const SiteContext = createContext(null);
 
@@ -63,7 +64,7 @@ export function SiteProvider({ children }) {
   if (state.status === 'loading') {
     return (
       <div className="site-state site-state-loading" role="status">
-        <img src="/logo.jpg" alt="" className="site-state-logo" />
+        <img {...logoProps('/logo.jpg', 72)} alt="" className="site-state-logo" />
         <span className="sr-only">Seite wird geladen…</span>
       </div>
     );
@@ -72,7 +73,7 @@ export function SiteProvider({ children }) {
   if (state.status === 'error') {
     return (
       <div className="site-state" role="alert">
-        <img src="/logo.jpg" alt="SnackPoint" className="site-state-logo is-static" />
+        <img {...logoProps('/logo.jpg', 72)} alt="SnackPoint" className="site-state-logo is-static" />
         <h1 className="site-state-title">Kurze Pause.</h1>
         <p>Die Seite konnte gerade nicht geladen werden. Bitte versuch es in einem Moment noch einmal.</p>
         <button type="button" className="btn btn-primary" onClick={load}>Erneut versuchen</button>

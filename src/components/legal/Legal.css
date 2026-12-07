@@ -2,6 +2,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* Full width: in the column flex layout of .legal-page, margin: auto
+     would otherwise shrink it to its content (logo and link side by side). */
+  width: 100%;
   max-width: var(--max);
   margin: 0 auto;
   padding: 20px 24px;
@@ -78,3 +81,8 @@
 }
 .legal-card p { margin-bottom: 6px; }
 .legal-card p:last-child { margin-bottom: 0; }
+
+/* 404 page */
+.not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.legal-content .not-found-actions a { text-decoration: none; }
+.legal-content .not-found-actions .btn-primary { color: #fff; }

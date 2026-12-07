@@ -3,6 +3,7 @@ import { useCookieConsent } from '../hooks/useCookieConsent';
 import { useContent, useSite } from '../site/SiteProvider';
 import Reveal from './Reveal';
 import './Footer.css';
+import { logoProps } from '../data/logo';
 
 const SOCIAL_LABELS = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', whatsapp: 'WhatsApp', google: 'Google' };
 
@@ -18,7 +19,7 @@ export default function Footer() {
     <footer className="footer" data-character-target="footer">
       <Reveal className="footer-inner">
         <div className="footer-brand">
-          <img src={content['brand.logo'] ?? '/logo.jpg'} alt={`${content['brand.name']} Logo`} />
+          <img {...logoProps(content['brand.logo'] ?? '/logo.jpg', 30)} alt={`${content['brand.name']} Logo`} loading="lazy" />
           <span>{content['brand.fullName']}</span>
         </div>
         <p>{ADDRESS}</p>

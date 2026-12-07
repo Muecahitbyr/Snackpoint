@@ -5,6 +5,7 @@ import { useContent, useSite } from '../site/SiteProvider';
 import Reveal from './Reveal';
 import SplitWords from './SplitWords';
 import './Social.css';
+import { logoProps } from '../data/logo';
 
 // Two phone mockups that show our TikTok and Instagram profiles, drawn from our
 // own product pictures (no follower counts or likes — we don't invent numbers).
@@ -123,7 +124,7 @@ function PhoneContent({ kind, url, allowed, onAllow, children }) {
 function ProfileHead({ logo, name, handle }) {
   return (
     <div className="profile-head">
-      <span className="profile-avatar"><img src={logo} alt="" loading="lazy" /></span>
+      <span className="profile-avatar"><img {...logoProps(logo, 74)} alt="" loading="lazy" /></span>
       <strong className="profile-name">{name}</strong>
       <span className="profile-handle">@{handle}</span>
     </div>

@@ -6,6 +6,7 @@ import { useContent, useSite } from '../site/SiteProvider';
 import AnnouncementBar from './AnnouncementBar';
 import { IS_PRERENDER } from '../site/env';
 import './Header.css';
+import { logoProps } from '../data/logo';
 
 // Live "open / closed" pill: on the right of the desktop bar, in the middle
 // of the mobile one. Same hours data as the chatbot and the location
@@ -80,7 +81,7 @@ export default function Header() {
       <header ref={navRef} className={`nav ${menuOpen ? 'menu-open' : ''}`}>
         <div className="nav-inner">
           <a href="/#home" className="brand" onClick={() => setMenuOpen(false)}>
-            <img src={content['brand.logo'] ?? '/logo.jpg'} alt={`${content['brand.name']} Logo`} className="brand-logo" />
+            <img {...logoProps(content['brand.logo'] ?? '/logo.jpg', 34)} alt={`${content['brand.name']} Logo`} className="brand-logo" />
             <span>{content['brand.name']}</span>
           </a>
           <nav className="nav-links">

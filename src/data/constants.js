@@ -24,3 +24,9 @@ export function setSiteSettings(settings) {
   DELIVERY_INFO = settings.info.deliveryInfo;
   PARKING_INFO = settings.info.parkingInfo;
 }
+
+/** tel: link in international format: "0177 4657426" → "tel:+491774657426". */
+export function telHref(phone) {
+  const digits = phone.replace(/[^0-9+]/g, '');
+  return `tel:${digits.startsWith('0') ? `+49${digits.slice(1)}` : digits}`;
+}

@@ -4,6 +4,7 @@ import Reveal from './Reveal';
 import TickerBadge from './TickerBadge';
 import SplitWords from './SplitWords';
 import './Services.css';
+import { logoProps } from '../data/logo';
 
 function ServiceCard({ service, delay }) {
   const tilt = useTilt(8);
@@ -18,7 +19,7 @@ function ServiceCard({ service, delay }) {
       >
         {service.badge && <TickerBadge text={service.badge} />}
         <div className={`service-icon ${service.logo ? 'has-logo' : `icon-${service.gradient}`}`}>
-          {service.logo ? <img src={service.logo} alt={`${service.title} Logo`} /> : service.icon}
+          {service.logo ? <img {...logoProps(service.logo, 62)} alt={`${service.title} Logo`} loading="lazy" /> : service.icon}
         </div>
         <h3>{service.title}</h3>
         <p>{service.text}</p>

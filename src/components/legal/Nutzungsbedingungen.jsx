@@ -1,4 +1,4 @@
-import { ADDRESS, CONTACT } from '../../data/constants';
+import { ADDRESS, CONTACT, telHref } from '../../data/constants';
 import { useSite } from '../../site/SiteProvider';
 import LegalHeader from './LegalHeader';
 import Placeholder from './Placeholder';
@@ -19,12 +19,7 @@ export default function Nutzungsbedingungen() {
       <main className="legal-content">
         <p className="eyebrow">Rechtliches</p>
         <h1>Nutzungsbedingungen</h1>
-        <p className="legal-updated">
-          Stand: <Placeholder>[Datum nach der rechtlichen Prüfung einsetzen]</Placeholder>
-        </p>
-        <p>
-          <Placeholder>Entwurf: vor der Veröffentlichung rechtlich prüfen lassen und diesen Hinweis entfernen.</Placeholder>
-        </p>
+        <p className="legal-updated">Stand: Dezember 2026</p>
 
         <h2>1. Geltungsbereich</h2>
         <p>
@@ -197,9 +192,9 @@ export default function Nutzungsbedingungen() {
           Bei Fragen zu diesen Nutzungsbedingungen oder Hinweisen auf rechtswidrige Inhalte erreichen Sie uns
           so:
           <br />
-          E-Mail: {CONTACT.email || <Placeholder>[E-Mail-Adresse einfügen]</Placeholder>}
+          E-Mail: {CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : <Placeholder>[E-Mail-Adresse einfügen]</Placeholder>}
           <br />
-          Telefon: {CONTACT.phone || <Placeholder>[Telefonnummer einfügen]</Placeholder>}
+          Telefon: {CONTACT.phone ? <a href={telHref(CONTACT.phone)}>{CONTACT.phone}</a> : <Placeholder>[Telefonnummer einfügen]</Placeholder>}
         </p>
 
         <h2>12. Schlussbestimmungen</h2>

@@ -1,4 +1,4 @@
-import { ADDRESS, CONTACT } from '../../data/constants';
+import { ADDRESS, CONTACT, telHref } from '../../data/constants';
 import { useSite } from '../../site/SiteProvider';
 import LegalHeader from './LegalHeader';
 import Placeholder from './Placeholder';
@@ -35,9 +35,9 @@ export default function Impressum() {
 
         <h2>Kontakt</h2>
         <p>
-          Telefon: {CONTACT.phone || <Placeholder>[Telefonnummer einfügen]</Placeholder>}
+          Telefon: {CONTACT.phone ? <a href={telHref(CONTACT.phone)}>{CONTACT.phone}</a> : <Placeholder>[Telefonnummer einfügen]</Placeholder>}
           <br />
-          E-Mail: {CONTACT.email || <Placeholder>[E-Mail-Adresse einfügen]</Placeholder>}
+          E-Mail: {CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : <Placeholder>[E-Mail-Adresse einfügen]</Placeholder>}
         </p>
 
         {legal.register && (

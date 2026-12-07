@@ -10,6 +10,8 @@
     "binding": "ASSETS",
     // /admin → admin.html
     "html_handling": "auto-trailing-slash",
+    // Unknown paths: dist/404.html with status 404 (src/components/legal/NotFound.jsx).
+    "not_found_handling": "404-page",
     // Everything else comes straight from dist/ without the Worker.
     // Keep the page list in sync with PUBLIC_PAGES (src/seo/structuredData.js).
     "run_worker_first": [

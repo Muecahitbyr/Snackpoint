@@ -1,4 +1,4 @@
-import { ADDRESS, MAPS_URL, MAPS_EMBED_URL } from '../data/constants';
+import { ADDRESS, MAPS_URL, MAPS_EMBED_URL, telHref } from '../data/constants';
 import { OPENING_HOURS, SPECIAL_HOURS, hoursOn, upcomingSpecialHours } from '../data/hours';
 import { getOpenStatus } from './chatbot/openingHours';
 import { useCookieConsent } from '../hooks/useCookieConsent';
@@ -146,7 +146,7 @@ export default function Location() {
               <span className="info-icon">📞</span>
               <div>
                 <strong>Kontakt</strong>
-                {contact.phone && <p><a href={`tel:${contact.phone.replace(/[^0-9+]/g, '')}`}>{contact.phone}</a></p>}
+                {contact.phone && <p><a href={telHref(contact.phone)}>{contact.phone}</a></p>}
                 {contact.email && <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
               </div>
             </div>

@@ -22,11 +22,18 @@ export default function CookieConsent() {
   return (
     <div className="cookie-banner" role="dialog" aria-label="Cookie-Einstellungen" aria-live="polite">
       <div className="cookie-banner-inner">
+        {/* Phones get the short text, so the card doesn't cover the hero buttons. */}
         <p className="cookie-banner-text">
-          Auf dieser Seite gibt es eine Google-Maps-Karte und unsere TikTok- und Instagram-Profile. Sobald sie
-          laden, gehen Daten wie deine IP-Adresse an Google, TikTok oder Meta. Deshalb laden wir sie erst, wenn
-          du zustimmst. Mehr dazu in unserer{' '}
-          <a href="/datenschutz">Datenschutzerklärung</a>.
+          <span className="cookie-text-long">
+            Auf dieser Seite gibt es eine Google-Maps-Karte und unsere TikTok- und Instagram-Profile. Sobald sie
+            laden, gehen Daten wie deine IP-Adresse an Google, TikTok oder Meta. Deshalb laden wir sie erst, wenn
+            du zustimmst.
+          </span>
+          <span className="cookie-text-short">
+            Karte und TikTok-/Instagram-Profile laden erst, wenn du zustimmst. Dann gehen Daten wie deine
+            IP-Adresse an Google, TikTok oder Meta.
+          </span>{' '}
+          Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.
         </p>
 
         {settingsOpen && (

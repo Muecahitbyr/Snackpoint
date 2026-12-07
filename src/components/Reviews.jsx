@@ -4,18 +4,20 @@ import Reveal from './Reveal';
 import SplitWords from './SplitWords';
 import './Reviews.css';
 
-function ReviewCard({ review }) {
+// `hidden`: the second copy of the loop is only there for the seamless
+// animation, so screen readers and search engines read each review once.
+function ReviewCard({ review, hidden = false }) {
   return (
-    <div className="review-card">
+    <div className="review-card" aria-hidden={hidden || undefined}>
       <div className="review-top">
         <div className="avatar" style={{ background: review.color }}>{review.initials}</div>
         <div>
           <strong>{review.name}</strong>
-          <div className="stars">★★★★★</div>
+          <div className="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div>
         </div>
       </div>
       <p>„{review.text}“</p>
-      <span className="review-time">{review.time}</span>
+      <span className="review-time">Google-Rezension</span>
     </div>
   );
 }
@@ -43,7 +45,7 @@ export default function Reviews() {
       <div className="marquee">
         <div className="marquee-track">
           {loopedReviews.map((review, i) => (
-            <ReviewCard key={`${review.id}-${i}`} review={review} />
+            <ReviewCard key={`${review.id}-${i}`} review={review} hidden={i >= reviews.length} />
           ))}
         </div>
       </div>

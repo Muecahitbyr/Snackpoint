@@ -60,6 +60,7 @@ export default defineConfig(({ isSsrBuild }) => ({
         nutzungsbedingungen: resolve(import.meta.dirname, 'nutzungsbedingungen.html'),
         produkte: resolve(import.meta.dirname, 'produkte.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
+        notfound: resolve(import.meta.dirname, '404.html'),
       },
     },
   },

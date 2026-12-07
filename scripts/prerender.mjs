@@ -39,7 +39,8 @@ async function loadSiteData() {
 }
 
 function headTags({ url, title, description }) {
-  const image = `${siteUrl}${CONTENT['brand.logo']}`;
+  // 1200 × 630 preview with logo, name and address (scripts/make-icons.mjs).
+  const image = `${siteUrl}/og-image.jpg`;
   return [
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
@@ -49,8 +50,10 @@ function headTags({ url, title, description }) {
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
-    `<meta property="og:image:alt" content="${escapeHtml(`${CONTENT['brand.name']} Logo`)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(`${CONTENT['brand.fullName']}: Kiosk, Hermes PaketShop und Lotto`)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
   ].map((tag) => `    ${tag}`).join('\n');
 }
 

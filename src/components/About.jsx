@@ -4,6 +4,7 @@ import Reveal from './Reveal';
 import SplitWords from './SplitWords';
 import { useContent } from '../site/SiteProvider';
 import './About.css';
+import { logoProps } from '../data/logo';
 
 export default function About() {
   const visual = useParallax(0.1);
@@ -22,7 +23,7 @@ export default function About() {
           <div ref={visual}>
             <div className="glow-card-ring">
               <div className="glow-card">
-                <img src={content['about.image'] ?? content['brand.logo'] ?? '/logo.jpg'} alt={content['brand.name']} />
+                <img {...logoProps(content['about.image'] ?? content['brand.logo'] ?? '/logo.jpg', '(max-width: 700px) 210px, 340px')} alt={content['brand.name']} loading="lazy" />
               </div>
             </div>
           </div>

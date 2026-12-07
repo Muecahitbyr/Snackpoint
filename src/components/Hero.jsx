@@ -5,6 +5,7 @@ import { useMagnetic } from '../hooks/useMagnetic';
 import Reveal from './Reveal';
 import { useContent, useSite } from '../site/SiteProvider';
 import './Hero.css';
+import { logoProps } from '../data/logo';
 
 const PARTICLES = [
   { emoji: '🍬', top: '18%', left: '10%', delay: '0s', duration: '7s' },
@@ -180,7 +181,7 @@ export default function Hero() {
       <HeroArtBottomLeft artRef={artBottomLeft} />
 
       <div className="hero-content" ref={content}>
-        <img src={copy['brand.logo'] ?? '/logo.jpg'} alt={`${copy['brand.name']} Logo`} className="hero-logo" ref={logo} />
+        <img {...logoProps(copy['brand.logo'] ?? '/logo.jpg', 96)} alt={`${copy['brand.name']} Logo`} className="hero-logo" ref={logo} />
         <Reveal as="p" className="eyebrow">{copy['hero.eyebrow']}</Reveal>
         {/* Letters are sprayed on one by one; the label keeps the heading's
             accessible name intact. */}

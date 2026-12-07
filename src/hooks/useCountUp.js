@@ -26,8 +26,9 @@ export function useCountUp(target, { decimals = 0, duration = 1400 } = {}) {
     requestAnimationFrame(frame);
   }, [visible, target, duration]);
 
+  // German number format everywhere (4,9 not 4.9), like the rest of the site.
   const formatted = decimals > 0
-    ? value.toFixed(decimals)
+    ? value.toLocaleString('de-DE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
     : Math.floor(value).toLocaleString('de-DE');
 
   return { ref, formatted };
