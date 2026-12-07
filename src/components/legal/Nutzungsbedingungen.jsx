@@ -6,9 +6,10 @@ import Footer from '../Footer';
 import CookieConsent from '../CookieConsent';
 import './Legal.css';
 
-// Draft: describes only what the website really does (information, product
+// Describes only what the website really does (information, product
 // overview, wish list, local chat assistant, embeds after consent). Nothing
-// can be bought or booked here. The placeholders must go before it is published.
+// can be bought or booked here. Placeholders only show if the operator or
+// contact details in the site settings are empty.
 export default function Nutzungsbedingungen() {
   const { legal, siteUrl } = useSite().settings;
   const host = new URL(siteUrl).host;
